@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Events Section</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e6f2ff 0%, #cce5ff 50%, #f0f8ff 100%);
+            color: #2D2D2D;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 82, 155, 0.15);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: #2D2D2D;
+            background: linear-gradient(135deg, #0066cc 0%, #004d99 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #0066cc 0%, #0080ff 100%);
+            border-radius: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: #4A5568;
+            max-width: 600px;
+            margin: 24px auto 0;
+            font-weight: 400;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #e6f2ff 0%, #d9e9ff 100%);
+            border-radius: 12px;
+            padding: 8px;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.1);
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #5c85c9;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            flex: 1;
+        }
+
+        .tab-button.active {
+            color: white;
+            background: linear-gradient(90deg, #0066cc 0%, #0080ff 100%);
+            box-shadow: 0 4px 8px rgba(0, 102, 204, 0.3);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: linear-gradient(135deg, #e6f2ff 0%, #d9e9ff 100%);
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.1);
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 16px 20px 16px 52px;
+            border: 1px solid #b3d1ff;
+            border-radius: 12px;
+            font-size: 16px;
+            background: #f0f8ff;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.2);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #5c85c9;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-button {
+            padding: 12px 24px;
+            background: #f0f8ff;
+            border: 1px solid #b3d1ff;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #0066cc;
+        }
+
+        .filter-button:hover {
+            border-color: #0066cc;
+            background: #e6f2ff;
+            color: #004d99;
+        }
+
+        .filter-button.active {
+            background: linear-gradient(90deg, #0066cc 0%, #0080ff 100%);
+            color: white;
+            border-color: #0066cc;
+            box-shadow: 0 4px 8px rgba(0, 102, 204, 0.3);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .event-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 102, 204, 0.12);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid #cce5ff;
+        }
+
+        .event-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 102, 204, 0.2);
+            border-color: #99c2ff;
+        }
+
+        .event-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .event-card:hover .event-image img {
+            transform: scale(1.08);
+        }
+
+        .event-date {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: linear-gradient(90deg, #0066cc 0%, #0080ff 100%);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 102, 204, 0.3);
+        }
+
+        .event-category {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: #e6f2ff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #0066cc;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #b3d1ff;
+        }
+
+        .event-content {
+            padding: 24px;
+        }
+
+        .event-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #004d99;
+        }
+
+        .event-details {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .event-detail {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: #5c85c9;
+        }
+
+        .event-detail i {
+            width: 20px;
+            color: #0066cc;
+        }
+
+        .event-description {
+            color: #4A5568;
+            margin-bottom: 24px;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .event-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            background: linear-gradient(90deg, #0066cc 0%, #0080ff 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: center;
+            gap: 8px;
+            border: 1px solid #0059b3;
+        }
+
+        .event-button:hover {
+            background: linear-gradient(90deg, #0059b3 0%, #0066cc 100%);
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .view-more {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .view-more-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #e6f2ff 0%, #d9e9ff 100%);
+            border: 1px solid #b3d1ff;
+            border-radius: 12px;
+            font-weight: 600;
+            color: #0066cc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.1);
+        }
+
+        .view-more-button:hover {
+            border-color: #0066cc;
+            background: linear-gradient(135deg, #d9e9ff 0%, #cce5ff 100%);
+            box-shadow: 0 6px 16px rgba(0, 102, 204, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .no-events {
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 60px 20px;
+            color: #5c85c9;
+            font-size: 18px;
+            background: #f0f8ff;
+            border-radius: 16px;
+            border: 1px dashed #b3d1ff;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                min-width: 100%;
+            }
+            
+            .filter-buttons {
+                justify-content: center;
+            }
+            
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .event-card {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+
+        /* Animation for tab switching */
+        .tab-panel {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Decorative elements */
+        .decoration {
+            position: absolute;
+            z-index: -1;
+        }
+
+        .decoration-circle {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.15) 0%, rgba(0, 128, 255, 0.1) 100%);
+            position: fixed;
+            top: -150px;
+            right: -150px;
+        }
+
+        .decoration-circle-bottom {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.15) 0%, rgba(0, 128, 255, 0.1) 100%);
+            position: fixed;
+            bottom: -100px;
+            left: -100px;
+        }
+
+        /* Stats section */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 60px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: linear-gradient(135deg, #e6f2ff 0%, #d9e9ff 100%);
+            padding: 30px;
+            border-radius: 16px;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.1);
+            border: 1px solid #cce5ff;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #5c85c9;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid #cce5ff;
+            color: #5c85c9;
+        }
+    </style>
+</head>
+<body>
+    <div class="decoration decoration-circle"></div>
+    <div class="decoration decoration-circle-bottom"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Upcoming Events</h1>
+            <p class="subtitle">Discover and participate in our exciting upcoming events, webinars, and conferences</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">15</div>
+                <div class="stat-label">Events Organized</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1,200+</div>
+                <div class="stat-label">Participants</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">25</div>
+                <div class="stat-label">Speakers</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">8</div>
+                <div class="stat-label">Locations</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="upcoming">Upcoming Events</button>
+            <button class="tab-button" data-tab="past">Past Events</button>
+        </div>
+
+        <div class="tab-content">
+            <!-- Upcoming Events -->
+            <div class="tab-panel active" id="upcoming-events">
+                <div class="controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="upcoming-search" placeholder="Search upcoming events...">
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="filter-button active" data-filter="all">
+                            <i class="fas fa-layer-group"></i> All Events
+                        </button>
+                        <button class="filter-button" data-filter="conference">
+                            <i class="fas fa-microphone"></i> Conferences
+                        </button>
+                        <button class="filter-button" data-filter="webinar">
+                            <i class="fas fa-video"></i> Webinars
+                        </button>
+                        <button class="filter-button" data-filter="workshop">
+                            <i class="fas fa-tools"></i> Workshops
+                        </button>
+                    </div>
+                </div>
+
+                <div class="events-grid" id="upcoming-events-grid">
+                    <!-- Event cards will be populated by JavaScript -->
+                </div>
+
+                <div class="view-more">
+                    <a href="#" class="view-more-button">
+                        <i class="fas fa-arrow-down"></i> View More Events
+                    </a>
+                </div>
+            </div>
+
+            <!-- Past Events -->
+            <div class="tab-panel hidden" id="past-events">
+                <div class="controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="past-search" placeholder="Search past events...">
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="filter-button active" data-filter="all">
+                            <i class="fas fa-layer-group"></i> All Events
+                        </button>
+                        <button class="filter-button" data-filter="conference">
+                            <i class="fas fa-microphone"></i> Conferences
+                        </button>
+                        <button class="filter-button" data-filter="webinar">
+                            <i class="fas fa-video"></i> Webinars
+                        </button>
+                        <button class="filter-button" data-filter="workshop">
+                            <i class="fas fa-tools"></i> Workshops
+                        </button>
+                    </div>
+                </div>
+
+                <div class="events-grid" id="past-events-grid">
+                    <!-- Event cards will be populated by JavaScript -->
+                </div>
+
+                <div class="view-more">
+                    <a href="#" class="view-more-button">
+                        <i class="fas fa-arrow-down"></i> View More Events
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 ACMxPCCOER. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        // Sample event data
+        const upcomingEvents = [
+            {
+                id: 1,
+                title: "Tech Innovation Summit 2024",
+                date: "Oct 15, 2024",
+                time: "9:00 AM - 5:00 PM",
+                location: "San Francisco, CA",
+                description: "Join industry leaders as we explore the latest trends in technology innovation and digital transformation. This summit will feature keynote speakers, panel discussions, and networking opportunities.",
+                image: "https://images.unsplash.com/photo-1535223289827-42f1e9919769?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                category: "conference",
+                registrationLink: "https://docs.google.com/forms/d/e/1FAIpQLSfExample1/viewform"
+            },
+            {
+                id: 2,
+                title: "Digital Marketing Webinar",
+                date: "Oct 22, 2024",
+                time: "2:00 PM - 3:30 PM",
+                location: "Online",
+                description: "Learn how to optimize your digital marketing strategy for better engagement and conversion rates. Our experts will share insights on SEO, social media marketing, and content strategy.",
+                image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                category: "webinar",
+                registrationLink: "https://docs.google.com/forms/d/e/1FAIpQLSfExample2/viewform"
+            },
+            {
+                id: 3,
+                title: "UX Design Workshop",
+                date: "Nov 5, 2024",
+                time: "10:00 AM - 4:00 PM",
+                location: "New York, NY",
+                description: "Hands-on workshop focusing on user experience design principles and best practices. You'll learn how to create intuitive interfaces and improve user satisfaction.",
+                image: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                category: "workshop",
+                registrationLink: "https://docs.google.com/forms/d/e/1FAIpQLSfExample3/viewform"
+            }
+        ];
+
+        const pastEvents = [
+            {
+                id: 1,
+                title: "ICPC Guidance Session",
+                date: "2024",
+                time: "3:00 PM - 5:00 PM",
+                location: "College Campus",
+                description: "An interactive session was conducted with an ICPC veteran, where expert tips, tricks, and strategies for excelling in competitive programming were shared.",
+                image: "https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                category: "workshop",
+                eventDetailsLink: "event-details.html?id=1",
+                speakers: ["ICPC Veteran", "Faculty Coordinator"],
+                attendees: 120,
+                highlights: ["Competitive Programming Strategies", "Problem Solving Techniques", "ICPC Preparation Tips"]
+            },
+            {
+                id: 2,
+                title: "Teacher's Day Celebration",
+                date: "2024",
+                time: "10:00 AM - 1:00 PM",
+                location: "College Auditorium",
+                description: "We celebrated our mentors with gratitude and joy on this special occasion dedicated to teachers.",
+                image: "https://images.unsplash.com/photo-1571260899304-425eee4c7efc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                category: "celebration",
+                eventDetailsLink: "event-details.html?id=2",
+                speakers: ["Student Representatives", "College Principal"],
+                attendees: 250,
+                highlights: ["Faculty Appreciation", "Cultural Performances", "Award Ceremony"]
+            },
+            {
+                id: 3,
+                title: "Code Fiesta",
+                date: "2024",
+                time: "2:00 PM - 6:00 PM",
+                location: "Computer Lab",
+                description: "Participants dived into the world of coding with this fun-filled contest designed to challenge and excite beginners.",
+                image: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                category: "contest",
+                eventDetailsLink: "event-details.html?id=3",
+                speakers: ["Programming Club Leads"],
+                attendees: 85,
+                highlights: ["Beginner-friendly Challenges", "Real-time Problem Solving", "Coding Competition"]
+            },
+            {
+                id: 4,
+                title: "Git GitHub & Version Control",
+                date: "2023",
+                time: "10:00 AM - 12:30 PM",
+                location: "Tech Lab",
+                description: "A hands-on workshop was held to teach participants how to master Git and GitHub for seamless collaboration and version control in projects.",
+                image: "https://images.unsplash.com/photo-1618401479427-c8ef9465fbe1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                category: "workshop",
+                eventDetailsLink: "event-details.html?id=4",
+                speakers: ["Senior Developers", "Tech Leads"],
+                attendees: 95,
+                highlights: ["Version Control Basics", "Git Commands", "Collaborative Workflows"]
+            },
+            {
+                id: 5,
+                title: "ESP Talk",
+                date: "2023",
+                time: "4:00 PM - 5:30 PM",
+                location: "Seminar Hall",
+                description: "A thought-provoking talk explored the future of technology and its impact on society.",
+                image: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                category: "talk",
+                eventDetailsLink: "event-details.html?id=5",
+                speakers: ["Industry Expert", "Technology Evangelist"],
+                attendees: 150,
+                highlights: ["Future Technology Trends", "Societal Impact", "Ethical Considerations"]
+            },
+            {
+                id: 6,
+                title: "Competitive Coding 101",
+                date: "2023",
+                time: "11:00 AM - 1:00 PM",
+                location: "Computer Lab",
+                description: "An insightful session was conducted by alumni, introducing the basics of competitive coding and guiding participants on how to get started.",
+                image: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                category: "workshop",
+                eventDetailsLink: "event-details.html?id=6",
+                speakers: ["Alumni Competitive Programmers", "Faculty Advisors"],
+                attendees: 110,
+                highlights: ["Algorithm Basics", "Coding Platforms Overview", "Practice Techniques"]
+            },
+            {
+                id: 7,
+                title: "Intro to Web Development",
+                date: "2023",
+                time: "2:00 PM - 4:00 PM",
+                location: "Computer Lab",
+                description: "A beginner-friendly workshop covered the fundamentals of web development and introduced modern tools to get started.",
+                image: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                category: "workshop",
+                eventDetailsLink: "event-details.html?id=7",
+                speakers: ["Web Development Experts", "Senior Students"],
+                attendees: 130,
+                highlights: ["HTML/CSS Basics", "JavaScript Introduction", "Modern Frameworks Overview"]
+            }
+        ];
+
+        // DOM elements
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+        const filterButtons = document.querySelectorAll('.filter-button');
+        const upcomingSearch = document.getElementById('upcoming-search');
+        const pastSearch = document.getElementById('past-search');
+        const upcomingEventsGrid = document.getElementById('upcoming-events-grid');
+        const pastEventsGrid = document.getElementById('past-events-grid');
+
+        // Initialize the page with events
+        function initializeEvents() {
+            renderEvents(upcomingEvents, upcomingEventsGrid, "upcoming");
+            renderEvents(pastEvents, pastEventsGrid, "past");
+        }
+
+        // Render events to the grid
+        function renderEvents(events, container, type) {
+            container.innerHTML = '';
+            
+            if (events.length === 0) {
+                container.innerHTML = '<p class="no-events">No events found matching your criteria.</p>';
+                return;
+            }
+            
+            events.forEach(event => {
+                const eventCard = document.createElement('div');
+                eventCard.className = 'event-card';
+                eventCard.dataset.category = event.category;
+                
+                // Format category for display
+                const categoryDisplay = event.category.charAt(0).toUpperCase() + event.category.slice(1);
+                
+                // Determine button text and link based on event type
+                const buttonText = type === "upcoming" ? "Register Now" : "View Event";
+                const buttonLink = type === "upcoming" ? event.registrationLink : event.eventDetailsLink;
+                const buttonIcon = type === "upcoming" ? "fa-ticket-alt" : "fa-eye";
+                
+                eventCard.innerHTML = `
+                    <div class="event-image">
+                        <img src="${event.image}" alt="${event.title}">
+                        <div class="event-date">${event.date}</div>
+                        <div class="event-category">${categoryDisplay}</div>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">${event.title}</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <i class="far fa-clock"></i>
+                                <span>${event.time}</span>
+                            </div>
+                            <div class="event-detail">
+                                <i class="far fa-map-marker-alt"></i>
+                                <span>${event.location}</span>
+                            </div>
+                            ${type === "past" ? `
+                            <div class="event-detail">
+                                <i class="far fa-users"></i>
+                                <span>${event.attendees} Attendees</span>
+                            </div>
+                            ` : ''}
+                        </div>
+                        <p class="event-description">${event.description}</p>
+                        <a href="${buttonLink}" target="${type === 'upcoming' ? '_blank' : '_self'}" class="event-button">
+                            <i class="fas ${buttonIcon}"></i> ${buttonText}
+                        </a>
+                    </div>
+                `;
+                
+                container.appendChild(eventCard);
+            });
+        }
+
+        // Tab switching functionality
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabName = button.dataset.tab;
+                
+                // Update active tab button
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Show corresponding tab panel
+                tabPanels.forEach(panel => panel.classList.add('hidden'));
+                document.getElementById(`${tabName}-events`).classList.remove('hidden');
+                
+                // Update page title based on active tab
+                document.querySelector('h1').textContent = tabName === 'upcoming' ? 'Upcoming Events' : 'Past Events';
+            });
+        });
+
+        // Filter functionality
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const filter = button.dataset.filter;
+                const activeTab = document.querySelector('.tab-panel:not(.hidden)');
+                const eventsGrid = activeTab.querySelector('.events-grid');
+                
+                // Update active filter button
+                button.parentElement.querySelectorAll('.filter-button').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                button.classList.add('active');
+                
+                // Filter events
+                let eventsToFilter;
+                if (activeTab.id === 'upcoming-events') {
+                    eventsToFilter = [...upcomingEvents];
+                } else {
+                    eventsToFilter = [...pastEvents];
+                }
+                
+                const filteredEvents = filter === 'all' 
+                    ? eventsToFilter 
+                    : eventsToFilter.filter(event => event.category === filter);
+                
+                const type = activeTab.id === 'upcoming-events' ? 'upcoming' : 'past';
+                renderEvents(filteredEvents, eventsGrid, type);
+            });
+        });
+
+        // Search functionality
+        function setupSearch(inputElement, eventsArray, gridElement, type) {
+            inputElement.addEventListener('input', () => {
+                const searchTerm = inputElement.value.toLowerCase();
+                const activeFilter = inputElement.closest('.tab-panel').querySelector('.filter-button.active').dataset.filter;
+                
+                const filteredEvents = eventsArray.filter(event => {
+                    const matchesSearch = event.title.toLowerCase().includes(searchTerm) || 
+                                         event.description.toLowerCase().includes(searchTerm);
+                    
+                    const matchesFilter = activeFilter === 'all' || event.category === activeFilter;
+                    
+                    return matchesSearch && matchesFilter;
+                });
+                
+                renderEvents(filteredEvents, gridElement, type);
+            });
+        }
+
+        // Initialize search functionality
+        setupSearch(upcomingSearch, upcomingEvents, upcomingEventsGrid, "upcoming");
+        setupSearch(pastSearch, pastEvents, pastEventsGrid, "past");
+
+        // Initialize the page
+        initializeEvents();
+    </script>
+</body>
+</html>
